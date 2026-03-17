@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}PyQuiz — Test Your Python Knowledge{% endblock %}
+
+{% block content %}
+<div class="hero">
+    <div class="hero-tag">Python Knowledge Test</div>
+    <h1 class="hero-title">
+        How well do<br>
+        you <span class="highlight">know</span><br>
+        Python?
+    </h1>
+    <p class="hero-desc">
+        10 questions. Multiple choice. No tricks — just pure Python fundamentals.
+        Challenge yourself and find out where you stand.
+    </p>
+
+    <div class="stats-row">
+        <div class="stat">
+            <span class="stat-num">10</span>
+            <span class="stat-label">Questions</span>
+        </div>
+        <div class="stat-div"></div>
+        <div class="stat">
+            <span class="stat-num">MCQ</span>
+            <span class="stat-label">Format</span>
+        </div>
+        <div class="stat-div"></div>
+        <!-- <div class="stat">
+            <span class="stat-num">~5</span>
+            <span class="stat-label">Minutes</span>
+        </div> -->
+    </div>
+
+    <form action="{{ url_for('start') }}" method="POST">
+        <button type="submit" class="btn-start">
+            Start Quiz
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+        </button>
+    </form>
+
+    <div class="topics">
+        <span class="topic-label">Topics covered:</span>
+        <span class="topic-pill">Functions</span>
+        <span class="topic-pill">Data Types</span>
+        <span class="topic-pill">Exceptions</span>
+        <span class="topic-pill">OOP</span>
+        <span class="topic-pill">Built-ins</span>
+    </div>
+</div>
+
+<div class="deco-grid">
+    <div class="deco-cell"></div>
+    <div class="deco-cell active"></div>
+    <div class="deco-cell"></div>
+    <div class="deco-cell active"></div>
+    <div class="deco-cell"></div>
+    <div class="deco-cell active"></div>
+</div>
+{% endblock %}

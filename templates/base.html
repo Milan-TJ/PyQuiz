@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}PyQuiz{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="noise"></div>
+    <header>
+        <a href="{{ url_for('index') }}" class="logo">
+            <span class="logo-bracket">&lt;</span>PyQuiz<span class="logo-bracket">/&gt;</span>
+        </a>
+    </header>
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+    <footer>
+        <p>&copy; 2024 PyQuiz. All rights reserved.</p>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}Question {{ current }} — PyQuiz{% endblock %}
+
+{% block content %}
+<div class="quiz-wrap">
+
+    <div class="progress-bar-wrap">
+        <div class="progress-bar" style="width: {{ (current / total * 100)|int }}%"></div>
+    </div>
+
+    <div class="q-meta">
+        <span class="q-count">Question <strong>{{ current }}</strong> of {{ total }}</span>
+        <span class="q-dots">
+            {% for i in range(1, total + 1) %}
+                <span class="dot {% if i < current %}done{% elif i == current %}active{% endif %}"></span>
+            {% endfor %}
+        </span>
+    </div>
+
+    {% if error %}
+    <div class="alert-error">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+        </svg>
+        {{ error }}
+    </div>
+    {% endif %}
+
+    <div class="question-card">
+        <div class="q-number">Q{{ current }}</div>
+        <h2 class="q-text">{{ question.question }}</h2>
+    </div>
+
+    <form action="{{ url_for('quiz') }}" method="POST" id="quizForm">
+        <div class="options-grid">
+            {% for option in question.options %}
+            <label class="option-label">
+                <input type="radio" name="answer" value="{{ option }}" required>
+                <span class="option-box">
+                    <span class="option-letter">{{ ['A', 'B', 'C', 'D'][loop.index0] }}</span>
+                    <span class="option-text">{{ option }}</span>
+                    <span class="option-check">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                            <polyline points="20 6 9 17 4 12"/>
+                        </svg>
+                    </span>
+                </span>
+            </label>
+            {% endfor %}
+        </div>
+
+        <div class="quiz-actions">
+            <button type="submit" class="btn-next" id="nextBtn">
+                {% if current == total %}Finish Quiz{% else %}Next Question{% endif %}
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <path d="M5 12h14M12 5l7 7-7 7"/>
+                </svg>
+            </button>
+        </div>
+    </form>
+</div>
+{% endblock %}

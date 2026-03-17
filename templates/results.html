@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block title %}Results — PyQuiz{% endblock %}
+
+{% block content %}
+<div class="results-wrap">
+
+    <div class="score-card {{ grade_class }}">
+        <div class="score-ring">
+            <svg viewBox="0 0 120 120" class="ring-svg">
+                <circle cx="60" cy="60" r="50" class="ring-bg"/>
+                <circle cx="60" cy="60" r="50" class="ring-fill"
+                    style="stroke-dasharray:' {{ (percentage / 100 * 314)|int }} 314'"/>
+            </svg>
+            <div class="score-inner">
+                <span class="score-pct">{{ percentage }}%</span>
+                <span class="score-frac">{{ score }}/{{ total }}</span>
+            </div>
+        </div>
+        <div class="score-info">
+            <div class="grade-badge">{{ grade }}</div>
+            <h2 class="score-title">
+                {% if percentage >= 80 %}Outstanding work! 🎉
+                {% elif percentage >= 60 %}Well done! 👍
+                {% elif percentage >= 40 %}Keep practicing! 📚
+                {% else %}Time to study more! 💪
+                {% endif %}
+            </h2>
+            <p class="score-sub">You answered {{ score }} out of {{ total }} questions correctly.</p>
+        </div>
+    </div>
+
+    <div class="actions-row">
+        <form action="{{ url_for('start') }}" method="POST">
+            <button type="submit" class="btn-restart">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+                    <path d="M3 3v5h5"/>
+                </svg>
+                Restart Quiz
+            </button>
+        </form>
+        <button class="btn-toggle" id="toggleAnswers">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                <circle cx="12" cy="12" r="3"/>
+            </svg>
+            Show Answers
+        </button>
+    </div>
+
+    <div class="answers-review" id="answersReview" style="display:none;">
+        <h3 class="review-title">Answer Review</h3>
+        {% for a in answers %}
+        <div class="answer-item {% if a.is_correct %}correct{% else %}incorrect{% endif %}">
+            <div class="answer-header">
+                <span class="a-num">{{ loop.index }}</span>
+                <span class="a-question">{{ a.question }}</span>
+                <span class="a-icon">
+                    {% if a.is_correct %}
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <polyline points="20 6 9 17 4 12"/>
+                    </svg>
+                    {% else %}
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+                    </svg>
+                    {% endif %}
+                </span>
+            </div>
+            {% if not a.is_correct %}
+            <div class="answer-detail">
+                <span class="your-ans">Your answer: <strong>{{ a.selected }}</strong></span>
+                <span class="correct-ans">Correct: <strong>{{ a.correct }}</strong></span>
+            </div>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+
+</div>
+{% endblock %}

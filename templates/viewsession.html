@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}View session{% endblock %}
+
+
+{% block content %}
+<!-- used for testing session data ignore this page -->
+    <h1>Session Data</h1>
+    <p>Current Question ID: {{ session.get('current') }}</p>
+    <p>Score: {{ session.get('score') }}</p>
+    <p>answer= {{ session.get('answers') }}</p>
+    <!-- <p>Question IDs: {{ session.get('question_ids') }}</p> -->
+    <p>Question= {{ session.get('questions') }}</p>
+{% endblock %}
